@@ -39,3 +39,59 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Este projeto
+
+Aplicativo de campo do sistema de vistorias. O vistoriador abre a vistoria do
+dia, percorre o checklist, marca a situação de cada item, tira foto e escreve
+observação. Precisa funcionar sem sinal — o painel do escritório é outro
+projeto (vistoria-web).
+
+### Stack específica
+
+- SQLite local (`expo-sqlite`) — não backend remoto. Ver `src/db/`.
+- `expo-image-picker` para a câmera.
+- Sem estado de servidor: não há API para chamar ainda (ver "Decisões em
+  aberto" abaixo). Toda leitura e escrita é local.
+
+### Estrutura
+
+```
+src/
+  app/        rotas do Expo Router — cada arquivo é uma tela
+  db/         schema, semente e acesso ao SQLite (schema.ts, seed.ts,
+              repositorio.ts, init.ts)
+  services/   regra de negócio pura — DM-01/DM-02/DM-03, sem tocar SQLite
+  types/      tipos compartilhados
+```
+
+### Convenções
+
+- Regra de negócio mora em `services/`, nunca em tela (mesma AR-01 do
+  vistoria-web).
+- Tela não monta SQL — só chama funções de `db/repositorio.ts`.
+- Datas trafegam como string ISO em UTC, nunca objeto `Date` guardado.
+- `DM-03`: a data de conclusão é sempre `new Date().toISOString()` capturada
+  no aparelho no momento da finalização — nunca calculada a partir de um
+  timestamp de servidor.
+
+### Como rodar e verificar
+
+```bash
+npm install
+npx expo run:android    # build nativo + instala no emulador/aparelho
+                         # (Expo Go não serve: o app usa módulos nativos)
+npm test                # jest — regras de domínio
+npm run check           # tsc --noEmit + expo lint + jest
+```
+
+As regras inquebráveis do projeto estão em `docs/spec/CONSTITUTION.md`. Não
+copie o conteúdo dela para cá — consulte a fonte.
+
+### Decisões em aberto
+
+- Sincronização com o backend do escritório: ainda não existe. Hoje o app
+  só lê e escreve local. Ver `docs/DECISIONS.md`.
+- Lógica de domínio (`services/vistorias.ts`, `services/erros.ts`) está
+  duplicada do vistoria-web, de propósito — extrair para um pacote
+  compartilhado é assunto de um capítulo à parte, não deste bootstrap.

@@ -1,18 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router'
+import { Suspense } from 'react'
+import { ActivityIndicator, StyleSheet, View } from 'react-native'
+import { SQLiteProvider } from 'expo-sqlite'
+import { iniciarBanco } from '@/db/init'
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
-  );
+    <Suspense fallback={<Carregando />}>
+      <SQLiteProvider databaseName="vistoria-app.db" onInit={iniciarBanco} useSuspense>
+        <Stack screenOptions={{ headerTitleAlign: 'center' }}>
+          <Stack.Screen name="index" options={{ title: 'Vistorias de hoje' }} />
+          <Stack.Screen name="vistoria/[id]" options={{ title: 'Vistoria' }} />
+        </Stack>
+      </SQLiteProvider>
+    </Suspense>
+  )
 }
+
+function Carregando() {
+  return (
+    <View style={styles.centro}>
+      <ActivityIndicator size="large" />
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  centro: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+})
