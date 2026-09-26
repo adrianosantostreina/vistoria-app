@@ -106,8 +106,28 @@ não existe hook para customizar o texto do diálogo de permissão, o SO
 sempre usa o próprio texto. A chave continua em `app.json` porque tem efeito
 real no iOS; não é um ajuste pendente para o Android.
 
+## Regra de domínio extraída para vistoria-dominio
+
+Data: 2026-09. `services/vistorias.ts` e `services/erros.ts` — deixados de
+propósito duplicados até aqui — saem deste projeto. As funções e classes
+agora vêm de `vistoria-dominio`
+(github.com/adrianosantostreina/vistoria-dominio), instalado via
+`npm install github:adrianosantostreina/vistoria-dominio`. A duplicação de
+campo (`fotoUri` aqui, `fotoUrl` no vistoria-web) que motivou a extração
+está registrada no `DECISIONS.md` do próprio pacote compartilhado.
+
+**A expectativa era encontrar atrito de resolução de módulo** — Node,
+Vite e Metro cada um com seu próprio algoritmo de resolver `node_modules`.
+Não apareceu nenhum: `tsc --noEmit`, `jest` e o bundle real do Metro
+(`npx expo start --android`, 1444 módulos, sem erro) passaram de primeira.
+Explicação provável: o pacote é JavaScript e tipos puros, sem nenhuma API
+específica de plataforma — exatamente o tipo de código que os três
+resolvedores tratam da mesma forma. O atrito real desta extração não veio
+de bundler nenhum; veio de nomenclatura divergente que só apareceu
+comparando os dois projetos lado a lado, nenhum teste teria acusado
+sozinho.
+
 ## Peças do harness adiadas (candidatos)
 
 - Sincronização com o backend do escritório — só depois que o app local
   estiver estável e revisado.
-- Pacote compartilhado com o vistoria-web — capítulo à parte.

@@ -3,7 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { useSQLiteContext } from 'expo-sqlite'
 import { listarVistorias } from '@/db/repositorio'
-import { progresso } from '@/services/vistorias'
+import { progresso } from 'vistoria-dominio'
 import type { Vistoria } from '@/types'
 
 const ROTULO_STATUS: Record<Vistoria['status'], string> = {

@@ -61,14 +61,18 @@ src/
   app/        rotas do Expo Router — cada arquivo é uma tela
   db/         schema, semente e acesso ao SQLite (schema.ts, seed.ts,
               repositorio.ts, init.ts)
-  services/   regra de negócio pura — DM-01/DM-02/DM-03, sem tocar SQLite
-  types/      tipos compartilhados
+  types/      tipos deste projeto, estendendo os de vistoria-dominio
 ```
+
+DM-01/DM-02 e a regra de progresso vêm do pacote `vistoria-dominio`
+(github.com/adrianosantostreina/vistoria-dominio), compartilhado com o
+vistoria-web — não existe mais `services/` local.
 
 ### Convenções
 
-- Regra de negócio mora em `services/`, nunca em tela (mesma AR-01 do
-  vistoria-web).
+- Nenhuma regra de domínio nova em tela nem em `db/` — se for regra de
+  negócio pura (não específica deste app), propor no `vistoria-dominio`,
+  não aqui.
 - Tela não monta SQL — só chama funções de `db/repositorio.ts`.
 - Datas trafegam como string ISO em UTC, nunca objeto `Date` guardado.
 - `DM-03`: a data de conclusão é sempre `new Date().toISOString()` capturada
@@ -92,6 +96,3 @@ copie o conteúdo dela para cá — consulte a fonte.
 
 - Sincronização com o backend do escritório: ainda não existe. Hoje o app
   só lê e escreve local. Ver `docs/DECISIONS.md`.
-- Lógica de domínio (`services/vistorias.ts`, `services/erros.ts`) está
-  duplicada do vistoria-web, de propósito — extrair para um pacote
-  compartilhado é assunto de um capítulo à parte, não deste bootstrap.

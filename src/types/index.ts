@@ -1,11 +1,18 @@
 /**
- * Tipos do app de campo.
- *
- * Deliberadamente parecidos com os do vistoria-web (mesmo domínio, mesmas
- * regras) — a duplicação é o ponto de partida do Capítulo 20, não um
- * descuido. Uma diferença real: aqui a foto é um arquivo local (`fotoUri`),
- * não uma URL de servidor — o dispositivo pode estar sem sinal.
+ * `Vistoria` base, `ItemVistoria`, `StatusVistoria` e `Situacao` vêm de
+ * vistoria-dominio — a mesma forma usada pelo painel web. Este projeto
+ * estende `Vistoria` com o nome do cliente e do modelo já resolvidos,
+ * porque a tela de lista não tem uma tabela de clientes/modelos separada
+ * para consultar.
  */
+import type { Vistoria as VistoriaBase } from 'vistoria-dominio'
+
+export type { ItemVistoria, StatusVistoria, Situacao } from 'vistoria-dominio'
+
+export interface Vistoria extends VistoriaBase {
+  clienteNome: string
+  modeloNome: string
+}
 
 export interface ItemModelo {
   id: string
@@ -22,30 +29,4 @@ export interface ModeloVistoria {
 export interface Cliente {
   id: string
   nome: string
-}
-
-export type StatusVistoria = 'agendada' | 'em_andamento' | 'finalizada'
-export type Situacao = 'pendente' | 'conforme' | 'nao_conforme'
-
-export interface ItemVistoria {
-  id: string
-  itemModeloId: string
-  descricao: string
-  obrigatorio: boolean
-  situacao: Situacao
-  observacao: string
-  fotoUri: string | null
-}
-
-export interface Vistoria {
-  id: string
-  clienteId: string
-  clienteNome: string
-  modeloId: string
-  modeloNome: string
-  status: StatusVistoria
-  agendadaPara: string
-  /** Data do dispositivo em campo — nunca a do servidor (DM-03). */
-  concluidaEm: string | null
-  itens: ItemVistoria[]
 }

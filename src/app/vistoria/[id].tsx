@@ -19,11 +19,12 @@ import {
   obterVistoria,
 } from '@/db/repositorio'
 import {
+  ItemPendenteError,
+  VistoriaFinalizadaError,
   itensObrigatoriosPendentes,
   podeFinalizar,
   validarFinalizacao,
-} from '@/services/vistorias'
-import { ItemPendenteError, VistoriaFinalizadaError } from '@/services/erros'
+} from 'vistoria-dominio'
 import type { ItemVistoria, Situacao, Vistoria } from '@/types'
 
 export default function ChecklistDaVistoria() {

@@ -50,13 +50,14 @@ verificada rodando o app de verdade. Ver `docs/DECISIONS.md`.
 src/
   app/        rotas do Expo Router — cada arquivo é uma tela
   db/         schema, semente e acesso ao SQLite
-  services/   regra de negócio pura — DM-01/DM-02/DM-03
-  types/      tipos compartilhados
+  types/      tipos deste projeto, estendendo os de vistoria-dominio
 ```
 
-As regras de domínio são deliberadamente parecidas com as do vistoria-web —
-mesmo domínio, mesmo código de regra (DM-01/02/03). A duplicação é o ponto
-de partida, não descuido: ver `docs/DECISIONS.md`.
+DM-01, DM-02 e a contagem de progresso vêm de
+[vistoria-dominio](https://github.com/adrianosantostreina/vistoria-dominio)
+— o mesmo pacote que o vistoria-web usa. Não é mais duplicado: era o ponto
+de partida deliberado (Capítulo 19 do livro), até virar dor de verdade e
+ser extraído (Capítulo 20). Ver `docs/DECISIONS.md`.
 
 ## Licença
 
