@@ -131,3 +131,23 @@ sozinho.
 
 - Sincronização com o backend do escritório — só depois que o app local
   estiver estável e revisado.
+
+## Regras da casa extraídas para vistoria-harness
+
+A auditoria que precedeu a extração achou, neste projeto: AR-01 mandando a
+regra de negócio para `services/`, pasta que não guarda regra nenhuma desde
+a extração do `vistoria-dominio`; AR-02 com significado diferente do web; e
+nenhum hook — o `npm run check` dependia de o agente lembrar.
+
+A Constitution e as regras comuns agora vêm do repositório vistoria-harness,
+importado pelo `CLAUDE.md`. O `AGENTS.md` recebe só um ponteiro em texto,
+porque não tem importação. O app ganhou o hook Stop da casa — o mesmo do
+web —, que só roda o check quando há mudança no Git, porque aqui o check
+leva cerca de 22 segundos.
+
+Achados ainda pendentes, registrados para não se perderem:
+- `@react-native/jest-preset` está como `^0.86.3` no package.json, apesar
+  da entrada acima dizer que a versão foi fixada; só o lockfile segura 0.86.3.
+- A lição sobre pacotes de teste não chegou à seção Commands do `AGENTS.md`.
+- O `AGENTS.md` manda usar sempre `expo install`, mas `vistoria-dominio` e os
+  pacotes de teste entraram por `npm install`; a exceção não está escrita.

@@ -89,8 +89,10 @@ npm test                # jest — regras de domínio
 npm run check           # tsc --noEmit + expo lint + jest
 ```
 
-As regras inquebráveis do projeto estão em `docs/spec/CONSTITUTION.md`. Não
-copie o conteúdo dela para cá — consulte a fonte.
+As regras da casa — as que valem para todos os projetos do sistema — estão
+em `../vistoria-harness/RULES.md`, e a Constitution completa em
+`../vistoria-harness/CONSTITUTION.md`. Leia as duas antes de alterar código.
+Não copie o conteúdo delas para cá — consulte a fonte.
 
 ### Decisões em aberto
 
